@@ -48,22 +48,10 @@
    "stars": 0,
    "forks": 0,
    "language": "TypeScript",
-   "pushed": "2026-12-06",
+   "updated": "2026-12-06",
    "homepage": null,
    "empty": false,
    "website": "https://zedanparol.github.io/pharmashield-gcc/"
-  },
-  {
-   "name": "MLOps",
-   "owner": "zedanparol",
-   "description": null,
-   "stars": 0,
-   "forks": 0,
-   "language": "Python",
-   "pushed": "2026-12-06",
-   "homepage": null,
-   "empty": false,
-   "website": "https://zedanparol.github.io/MLOps/"
   },
   {
    "name": "Heart-Disease-Predictions",
@@ -72,7 +60,7 @@
    "stars": 0,
    "forks": 0,
    "language": "Python",
-   "pushed": "2026-12-06",
+   "updated": "2026-12-06",
    "homepage": null,
    "empty": false,
    "website": "https://zedanparol.github.io/Heart-Disease-Predictions/"
@@ -84,10 +72,22 @@
    "stars": 1,
    "forks": 0,
    "language": "TypeScript",
-   "pushed": "2026-11-26",
+   "updated": "2026-11-26",
    "homepage": "https://veracite.vercel.app",
    "empty": false,
    "website": "https://veracite.vercel.app"
+  },
+  {
+   "name": "MLOps",
+   "owner": "zedanparol",
+   "description": null,
+   "stars": 0,
+   "forks": 0,
+   "language": "Python",
+   "updated": "2026-07-27",
+   "homepage": null,
+   "empty": false,
+   "website": "https://zedanparol.github.io/MLOps/"
   },
   {
    "name": "zedans-portfolio",
@@ -96,7 +96,7 @@
    "stars": 0,
    "forks": 0,
    "language": "JavaScript",
-   "pushed": "2026-03-16",
+   "updated": "2026-03-16",
    "homepage": "https://zedans-portfolio.vercel.app",
    "empty": false,
    "website": "https://zedans-portfolio.vercel.app"
