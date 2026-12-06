@@ -202,11 +202,15 @@ def build_story(d):
                 + text(32, 174, desc, 9.5, opacity=0.85))
 
     day_word = "day" if d["longestStreak"] == 1 else "days"
+    made = [(d["commits"], "commit", "commits"), (d["pullRequests"], "pull request", "pull requests"),
+            (d.get("newRepos", 0), "new repository", "new repositories")]
+    made = " and ".join([plural(n, one, many) for n, one, many in made if n][:2])
+    noun = "contribution" if d["contributions"] == 1 else "contributions"
+    noun += {"own": " to my own repos", "projects": " to my own projects"}.get(d.get("count"), "")
     slides = [
         (GREEN, block(f'{d["year"]} on GitHub', f'@{d["login"]}', "A year of building, in a few slides.",
                       max_width=270, big=34) + avatar(uri, 384, 124, 62, 3, "heroAvatar")),
-        (BLUE, block(f'{d["contributions"]:,}', "contribution" if d["contributions"] == 1 else "contributions",
-                     f'{plural(d["commits"], "commit")} and {plural(d["pullRequests"], "pull request")}.')),
+        (BLUE, block(f'{d["contributions"]:,}', noun, f"{made}." if made else "A fresh start.")),
         (TS_BLUE, block(top_lang["name"], "was my top language", f'{top_lang["pct"]}% of the code I pushed.',
                         max_width=270) + icon(top_lang["name"], 323, 41, 122, opacity=0.92)),
         (PURPLE, block(f'{busy["name"]}s', "were my busiest day",
@@ -298,15 +302,25 @@ def build_meet(d):
 
 
 # ----------------------------------------------------------------- 3. project cards
-PROJECT_STYLES = [("orange", 4), ("red", 1), ("pink", 2)]
+PROJECT_STYLES = [("orange", 4), ("red", 1), ("pink", 2), ("purple", 3), ("blue", 4), ("green", 1)]
+
+
+def describe(p):
+    """The repository's own description, or a plain fact about it when it has none."""
+    if p.get("description"):
+        return p["description"]
+    if not p.get("pushed"):
+        return "No description yet."
+    day = dt.date.fromisoformat(p["pushed"])
+    return f"Last updated {day.day} {day:%b %Y}."
 
 
 def build_project(p, index):
     W, H, PAD = 239, 114, 5.5
-    colour, filled = PROJECT_STYLES[index]
+    colour, filled = PROJECT_STYLES[index % len(PROJECT_STYLES)]
     number = index + 1
     title_size = fit(p["name"], "mono", 10.4, 205)
-    desc = wrap(p.get("description") or "A project in progress.", "400", 8, 150, 2)
+    desc = wrap(describe(p), "400", 8, 150, 2)
     body = [f'<rect width="{W}" height="{H}" rx="11" fill="url(#bg)"/>', story_bars(W, filled, margin=12.5),
             text(15.5, 26.5, f"SLIDE {number:02d}", 8, mono=True, tracking=0.6),
             f'<g class="rise">{text(15.5, 49, p["name"], title_size, mono=True)}</g>',
@@ -326,7 +340,7 @@ def build_project(p, index):
     # transparent padding on the inner edge so two 50%-wide cards line up with the full-width ones
     offset = 0 if index % 2 == 0 else PAD
     return svg(W + PAD, H + 9, f'<g transform="translate({offset} 0)">{card}</g>', fonts=["400", "800", "mono"],
-               label=f'{p["name"]}: {p.get("description") or "A project in progress."}',
+               label=f'{p["name"]}: {describe(p)}',
                css=ENTRANCE_CSS, defs=gradient(colour))
 
 
@@ -556,9 +570,9 @@ def update_readme(d, stl):
     readme = path.read_text(encoding="utf-8")
     base = f'https://raw.githubusercontent.com/{d["login"]}/{d["login"]}/main/assets'
     cards = "".join(
-        f'<a href="https://github.com/{d["login"]}/{p["name"]}">'
+        f'<a href="https://github.com/{p.get("owner") or d["login"]}/{p["name"]}">'
         f'<img src="{base}/project-{i + 1}.svg" width="50%" alt="{escape(p["name"])}"></a>'
-        for i, p in enumerate(d["projects"][:3]))
+        for i, p in enumerate(d["projects"]))
     readme = replace_block(readme, "projects", f"<p>{cards}</p>")
     readme = replace_block(readme, "stl", f"\n```stl\n{stl}```\n")
     path.write_text(readme, encoding="utf-8")
@@ -570,23 +584,36 @@ query($login:String!, $from:DateTime!, $to:DateTime!) {
   user(login:$login) {
     name login avatarUrl(size:460)
     followers { totalCount }
+    allRepositories: repositories(ownerAffiliations:OWNER, privacy:PUBLIC) { totalCount }
     repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC,
                  orderBy:{field:PUSHED_AT, direction:DESC}) {
-      totalCount
-      nodes { name description stargazerCount forkCount primaryLanguage { name }
-              languages(first:20, orderBy:{field:SIZE, direction:DESC}) { edges { size node { name } } } }
+      nodes { ...card languages(first:20, orderBy:{field:SIZE, direction:DESC}) { edges { size node { name } } } }
     }
-    pinnedItems(first:6, types:REPOSITORY) {
-      nodes { ... on Repository { name description stargazerCount forkCount primaryLanguage { name } } }
-    }
-    year: contributionsCollection(from:$from, to:$to) {
-      totalCommitContributions totalPullRequestContributions
-      contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
-    }
-    rolling: contributionsCollection {
-      contributionCalendar { weeks { contributionDays { date contributionCount contributionLevel } } }
-    }
+    pinnedItems(first:6, types:REPOSITORY) { nodes { ... on Repository { ...card } } }
+    year: contributionsCollection(from:$from, to:$to) { ...activity }
+    rolling: contributionsCollection { ...activity }
   }
+}
+fragment card on Repository {
+  name description stargazerCount forkCount isFork isPrivate pushedAt owner { login } primaryLanguage { name }
+}
+fragment source on Repository { name isFork owner { login } }
+fragment activity on ContributionsCollection {
+  totalCommitContributions totalPullRequestContributions totalRepositoryContributions
+  contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
+  commitContributionsByRepository(maxRepositories:100) {
+    repository { ...source } contributions(first:100) { nodes { occurredAt commitCount } }
+  }
+  pullRequestContributionsByRepository(maxRepositories:100) {
+    repository { ...source } contributions(first:100) { nodes { occurredAt } }
+  }
+  issueContributionsByRepository(maxRepositories:100) {
+    repository { ...source } contributions(first:100) { nodes { occurredAt } }
+  }
+  pullRequestReviewContributionsByRepository(maxRepositories:100) {
+    repository { ...source } contributions(first:100) { nodes { occurredAt } }
+  }
+  repositoryContributions(first:100) { nodes { occurredAt repository { ...source } } }
 }
 """
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
@@ -595,6 +622,75 @@ LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE"
 def flatten(collection):
     return [{"date": day["date"], "count": day["contributionCount"], "level": LEVELS[day["contributionLevel"]]}
             for week in collection["contributionCalendar"]["weeks"] for day in week["contributionDays"]]
+
+
+def is_counted(repo, login, mode):
+    """Does work in this repository count under the chosen "count" setting?"""
+    if mode == "all":
+        return True
+    own = repo["owner"]["login"].lower() == login.lower() and not repo["isFork"]
+    return own and (mode == "own" or repo["name"].lower() != login.lower())
+
+
+def activity(collection, login, mode):
+    """Daily numbers and totals, with the work that does not count taken out."""
+    days = flatten(collection)
+    totals = {"contributions": collection["contributionCalendar"]["totalContributions"],
+              "commits": collection["totalCommitContributions"],
+              "pullRequests": collection["totalPullRequestContributions"],
+              "newRepos": collection["totalRepositoryContributions"]}
+    if mode == "all":
+        return days, totals
+    items = []  # (date, amount, repository, which total it belongs to)
+    for field, kind in (("commitContributionsByRepository", "commits"),
+                        ("pullRequestContributionsByRepository", "pullRequests"),
+                        ("issueContributionsByRepository", None),
+                        ("pullRequestReviewContributionsByRepository", None)):
+        for group in collection[field]:
+            items += [(n["occurredAt"][:10], n.get("commitCount", 1), group["repository"], kind)
+                      for n in group["contributions"]["nodes"]]
+    items += [(n["occurredAt"][:10], 1, n["repository"], "newRepos")
+              for n in collection["repositoryContributions"]["nodes"]]
+    removed = {}
+    for date, amount, repo, kind in items:
+        if not is_counted(repo, login, mode):
+            removed[date] = removed.get(date, 0) + amount
+            totals["contributions"] -= amount
+            if kind:
+                totals[kind] -= amount
+    for day in days:
+        day["count"] = max(0, day["count"] - removed.get(day["date"], 0))
+    peak = max((day["count"] for day in days), default=0)
+    for day in days:
+        day["level"] = min(4, math.ceil(day["count"] * 4 / peak)) if day["count"] else 0
+    totals = {k: max(0, v) for k, v in totals.items()}
+    return days, totals
+
+
+def pick_projects(user, config):
+    """Newest work first, so a repository you add shows up on the next refresh.
+
+    Your own public repositories plus any fork you have pinned. Names in "featured" always lead.
+    """
+    login = user["login"].lower()
+    skip = set(config.get("excludeRepos", []))
+    own = user["repositories"]["nodes"]
+    pinned = [r for r in user["pinnedItems"]["nodes"] if r and not r["isPrivate"]]
+    pool = [r for r in own if r["name"].lower() != login]
+    pool += [r for r in pinned if r["isFork"] or r["owner"]["login"].lower() != login]
+    pool.sort(key=lambda r: r["pushedAt"] or "", reverse=True)
+    featured = [r for name in config.get("featured", []) for r in own + pinned if r["name"] == name]
+    projects, seen = [], set()
+    for r in featured + pool:
+        key = (r["owner"]["login"], r["name"])
+        if key in seen or r["name"] in skip:
+            continue
+        seen.add(key)
+        projects.append({"name": r["name"], "owner": r["owner"]["login"], "description": r["description"],
+                         "stars": r["stargazerCount"], "forks": r["forkCount"],
+                         "language": (r["primaryLanguage"] or {}).get("name"),
+                         "pushed": (r["pushedAt"] or "")[:10] or None})
+    return projects[:config.get("projectCount", 6)]
 
 
 def streaks(days, today):
@@ -616,51 +712,43 @@ def streaks(days, today):
 def shape(user, config, today, year):
     """Turn the GraphQL response into the flat dictionary the renderers use."""
     login = user["login"]
+    mode = config.get("count", "all")
+    if mode not in ("all", "own", "projects"):
+        sys.exit(f'config.json: "count" must be "all", "own" or "projects", not "{mode}"')
     skip_repos = set(config.get("excludeRepos", []))
     repos = [r for r in user["repositories"]["nodes"] if r["name"] not in skip_repos]
+    work = [r for r in repos if r["name"].lower() != login.lower()]
     skip = set(config.get("excludeLanguages", []))
     sizes = {}
-    for repo in repos:
+    for repo in work:  # the profile repository only holds the card generator, so it is left out
         for edge in repo["languages"]["edges"]:
             if edge["node"]["name"] not in skip:
                 sizes[edge["node"]["name"]] = sizes.get(edge["node"]["name"], 0) + edge["size"]
     total = sum(sizes.values()) or 1
     languages = [{"name": n, "pct": round(s * 100 / total)} for n, s in sorted(sizes.items(), key=lambda kv: -kv[1])[:4]]
 
-    year_days = [d for d in flatten(user["year"]) if d["date"] <= today.isoformat()]
+    year_days, totals = activity(user["year"], login, mode)
+    year_days = [d for d in year_days if d["date"] <= today.isoformat()]
     by_weekday = [0] * 7
     for day in year_days:
         by_weekday[(dt.date.fromisoformat(day["date"]).weekday() + 1) % 7] += day["count"]
     best = max(range(7), key=lambda i: by_weekday[i])
-    rolling = flatten(user["rolling"])
+    rolling, _ = activity(user["rolling"], login, mode)
     current, _ = streaks(rolling, today)
     _, longest = streaks(year_days, today)
 
-    work = [r for r in repos if r["name"].lower() != login.lower()]
     latest = work[0]["name"] if work else login
     top = max(work, key=lambda r: r["stargazerCount"]) if work else {"name": login, "stargazerCount": 0}
 
-    pick = lambda r: {"name": r["name"], "description": r["description"], "stars": r["stargazerCount"],
-                      "forks": r["forkCount"], "language": (r["primaryLanguage"] or {}).get("name")}
-    everything = {r["name"]: r for r in user["repositories"]["nodes"]}
-    chosen = [everything[n] for n in config.get("featured", []) if n in everything]
-    chosen += [r for r in user["pinnedItems"]["nodes"] if r] + work
-    projects = []
-    for repo in chosen:
-        if repo["name"] not in [p["name"] for p in projects]:
-            projects.append(pick(repo))
-
     return {
-        "year": year, "login": login, "name": user["name"] or login, "tagline": config.get("tagline"),
-        "followers": user["followers"]["totalCount"], "repoCount": user["repositories"]["totalCount"],
+        "year": year, "count": mode, "login": login, "name": user["name"] or login, "tagline": config.get("tagline"),
+        "followers": user["followers"]["totalCount"], "repoCount": user["allRepositories"]["totalCount"],
         "stars": sum(r["stargazerCount"] for r in user["repositories"]["nodes"]),
-        "contributions": user["year"]["contributionCalendar"]["totalContributions"],
-        "commits": user["year"]["totalCommitContributions"],
-        "pullRequests": user["year"]["totalPullRequestContributions"],
+        **totals,
         "busiestDay": {"name": DAY_NAMES[best], "count": by_weekday[best]},
         "currentStreak": current, "longestStreak": longest,
         "topRepo": {"name": top["name"], "stars": top["stargazerCount"]},
-        "currentProject": latest, "languages": languages, "projects": projects[:3], "days": rolling,
+        "currentProject": latest, "languages": languages, "projects": pick_projects(user, config), "days": rolling,
     }
 
 
@@ -693,8 +781,11 @@ def render():
     stl = build_stl(d)
     files = {"story.svg": build_story(d), "meet.svg": build_meet(d), "languages.svg": build_languages(d),
              "activity.svg": build_activity(d), "skyline.svg": build_skyline(d), "contributions.stl": stl}
-    for i, project in enumerate(d["projects"][:3]):
+    for i, project in enumerate(d["projects"]):
         files[f"project-{i + 1}.svg"] = build_project(project, i)
+    for stale in ASSETS.glob("project-*.svg"):
+        if stale.name not in files:
+            stale.unlink()
     for name, content in files.items():
         (ASSETS / name).write_text(content, encoding="utf-8")
     update_readme(d, stl)

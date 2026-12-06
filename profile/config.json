@@ -1,7 +1,11 @@
 {
   "login": "zedanparol",
+  "count": "all",
+  "projectCount": 6,
   "tagline": null,
   "featured": [],
   "excludeRepos": [],
-  "excludeLanguages": ["Jupyter Notebook"]
+  "excludeLanguages": [
+    "Jupyter Notebook"
+  ]
 }
