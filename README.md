@@ -5,9 +5,9 @@
 <p><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/meet.svg" width="100%" alt="Meet Zedan Parol"></p>
 
 <!-- projects:start -->
-<p><a href="https://github.com/zedanparol/pharmashield-gcc"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1.svg" width="50%" alt="pharmashield-gcc"></a><a href="https://github.com/zedanparol/Heart-Disease-Predictions"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2.svg" width="50%" alt="Heart-Disease-Predictions"></a><br><a href="https://zedanparol.github.io/pharmashield-gcc/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1-site.svg" width="50%" alt="Visit the pharmashield-gcc website"></a><a href="https://zedanparol.github.io/Heart-Disease-Predictions/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2-site.svg" width="50%" alt="Visit the Heart-Disease-Predictions website"></a></p>
-<p><a href="https://github.com/zedanparol/veracite"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3.svg" width="50%" alt="veracite"></a><a href="https://github.com/zedanparol/MLOps"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4.svg" width="50%" alt="MLOps"></a><br><a href="https://veracite.vercel.app"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3-site.svg" width="50%" alt="Visit the veracite website"></a><a href="https://zedanparol.github.io/MLOps/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4-site.svg" width="50%" alt="Visit the MLOps website"></a></p>
-<p><a href="https://github.com/zedanparol/zedans-portfolio"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5.svg" width="50%" alt="zedans-portfolio"></a><br><a href="https://zedans-portfolio.vercel.app"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5-site.svg" width="50%" alt="Visit the zedans-portfolio website"></a></p>
+<p><a href="https://github.com/zedanparol/propintel-uae"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1.svg" width="50%" alt="propintel-uae"></a><a href="https://github.com/zedanparol/pharmashield-gcc"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2.svg" width="50%" alt="pharmashield-gcc"></a><br><a href="https://zedanparol.github.io/propintel-uae/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1-site.svg" width="50%" alt="Visit the propintel-uae website"></a><a href="https://zedanparol.github.io/pharmashield-gcc/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2-site.svg" width="50%" alt="Visit the pharmashield-gcc website"></a></p>
+<p><a href="https://github.com/zedanparol/Heart-Disease-Predictions"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3.svg" width="50%" alt="Heart-Disease-Predictions"></a><a href="https://github.com/zedanparol/veracite"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4.svg" width="50%" alt="veracite"></a><br><a href="https://zedanparol.github.io/Heart-Disease-Predictions/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3-site.svg" width="50%" alt="Visit the Heart-Disease-Predictions website"></a><a href="https://veracite.vercel.app"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4-site.svg" width="50%" alt="Visit the veracite website"></a></p>
+<p><a href="https://github.com/zedanparol/MLOps"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5.svg" width="50%" alt="MLOps"></a><a href="https://github.com/zedanparol/zedans-portfolio"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-6.svg" width="50%" alt="zedans-portfolio"></a><br><a href="https://zedanparol.github.io/MLOps/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5-site.svg" width="50%" alt="Visit the MLOps website"></a><a href="https://zedans-portfolio.vercel.app"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-6-site.svg" width="50%" alt="Visit the zedans-portfolio website"></a></p>
 <!-- projects:end -->
 
 <p><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/languages.svg" width="100%" alt="Most used languages"></p>
@@ -777,6 +777,90 @@ outer loop
 vertex 50.92 2.08 0
 vertex 50.92 2.92 9.38
 vertex 50.92 2.08 9.38
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 52.08 6.08 0
+vertex 52.92 6.92 0
+vertex 52.92 6.08 0
+endloop
+endfacet
+facet normal 0 0 -1
+outer loop
+vertex 52.08 6.08 0
+vertex 52.08 6.92 0
+vertex 52.92 6.92 0
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 52.08 6.08 5.85
+vertex 52.92 6.08 5.85
+vertex 52.92 6.92 5.85
+endloop
+endfacet
+facet normal 0 0 1
+outer loop
+vertex 52.08 6.08 5.85
+vertex 52.92 6.92 5.85
+vertex 52.08 6.92 5.85
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 52.08 6.08 0
+vertex 52.92 6.08 0
+vertex 52.92 6.08 5.85
+endloop
+endfacet
+facet normal 0 -1 0
+outer loop
+vertex 52.08 6.08 0
+vertex 52.92 6.08 5.85
+vertex 52.08 6.08 5.85
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 52.08 6.92 0
+vertex 52.08 6.92 5.85
+vertex 52.92 6.92 5.85
+endloop
+endfacet
+facet normal 0 1 0
+outer loop
+vertex 52.08 6.92 0
+vertex 52.92 6.92 5.85
+vertex 52.92 6.92 0
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 52.08 6.08 0
+vertex 52.08 6.08 5.85
+vertex 52.08 6.92 5.85
+endloop
+endfacet
+facet normal -1 0 0
+outer loop
+vertex 52.08 6.08 0
+vertex 52.08 6.92 5.85
+vertex 52.08 6.92 0
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 52.92 6.08 0
+vertex 52.92 6.92 0
+vertex 52.92 6.92 5.85
+endloop
+endfacet
+facet normal 1 0 0
+outer loop
+vertex 52.92 6.08 0
+vertex 52.92 6.92 5.85
+vertex 52.92 6.08 5.85
 endloop
 endfacet
 endsolid contributions

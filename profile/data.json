@@ -5,42 +5,54 @@
  "name": "Zedan Parol",
  "tagline": null,
  "followers": 2,
- "repoCount": 7,
+ "repoCount": 8,
  "stars": 0,
- "contributions": 67,
- "commits": 47,
+ "contributions": 71,
+ "commits": 50,
  "pullRequests": 14,
- "newRepos": 6,
+ "newRepos": 7,
  "busiestDay": {
   "name": "Wednesday",
   "count": 17
  },
- "currentStreak": 0,
+ "currentStreak": 1,
  "longestStreak": 3,
  "topRepo": {
-  "name": "pharmashield-gcc",
+  "name": "propintel-uae",
   "stars": 0
  },
- "currentProject": "pharmashield-gcc",
+ "currentProject": "propintel-uae",
  "languages": [
   {
    "name": "TypeScript",
-   "pct": 77
-  },
-  {
-   "name": "JavaScript",
-   "pct": 9
-  },
-  {
-   "name": "CSS",
-   "pct": 7
+   "pct": 49
   },
   {
    "name": "Python",
-   "pct": 6
+   "pct": 42
+  },
+  {
+   "name": "JavaScript",
+   "pct": 4
+  },
+  {
+   "name": "CSS",
+   "pct": 4
   }
  ],
  "projects": [
+  {
+   "name": "propintel-uae",
+   "owner": "zedanparol",
+   "description": "Dubai property intelligence from registered DLD records: valuation, yields, portfolio stress tests, 3D map, evidence-cited AI analyst and PDF reports.",
+   "stars": 0,
+   "forks": 0,
+   "language": "Python",
+   "updated": "2026-12-06",
+   "homepage": null,
+   "empty": false,
+   "website": "https://zedanparol.github.io/propintel-uae/"
+  },
   {
    "name": "pharmashield-gcc",
    "owner": "zedanparol",
@@ -1925,8 +1937,8 @@
   },
   {
    "date": "2026-12-06",
-   "count": 0,
-   "level": 0
+   "count": 4,
+   "level": 2
   }
  ]
 }
