@@ -310,9 +310,9 @@ def describe(p):
     """The repository's own description, or a plain fact about it when it has none."""
     if p.get("description"):
         return p["description"]
-    if not p.get("pushed"):
+    if not p.get("updated"):
         return "No description yet."
-    day = dt.date.fromisoformat(p["pushed"])
+    day = dt.date.fromisoformat(p["updated"])
     return f"Last updated {day.day} {day:%b %Y}."
 
 
@@ -636,7 +636,8 @@ query($login:String!, $from:DateTime!, $to:DateTime!) {
   }
 }
 fragment card on Repository {
-  name description homepageUrl isEmpty stargazerCount forkCount isFork isPrivate pushedAt
+  name description homepageUrl isEmpty stargazerCount forkCount isFork isPrivate createdAt pushedAt
+  defaultBranchRef { target { ... on Commit { committedDate } } }
   owner { login } primaryLanguage { name }
 }
 fragment source on Repository { name isFork owner { login } }
@@ -709,6 +710,15 @@ def activity(collection, login, mode):
     return days, totals
 
 
+def changed(repo):
+    """When the code last changed, or when the repository appeared if that is later.
+
+    The push time is not used: it also moves when only a website branch is uploaded.
+    """
+    commit = ((repo.get("defaultBranchRef") or {}).get("target") or {}).get("committedDate")
+    return max(commit or "", repo.get("createdAt") or "") or repo.get("pushedAt") or ""
+
+
 def pick_projects(user, config):
     """Newest work first, so a repository you add shows up on the next refresh.
 
@@ -724,7 +734,7 @@ def pick_projects(user, config):
     forks = [r for r in user["forkRepositories"]["nodes"] if r["name"] in wanted]
     pool += forks
     pool += [r for r in pinned if r["isFork"] or r["owner"]["login"].lower() != login]
-    pool.sort(key=lambda r: r["pushedAt"] or "", reverse=True)
+    pool.sort(key=changed, reverse=True)
     featured = [r for name in config.get("featured", []) for r in own + forks + pinned if r["name"] == name]
     projects, seen = [], set()
     for r in featured + pool:
@@ -735,7 +745,7 @@ def pick_projects(user, config):
         projects.append({"name": r["name"], "owner": r["owner"]["login"], "description": r["description"],
                          "stars": r["stargazerCount"], "forks": r["forkCount"],
                          "language": (r["primaryLanguage"] or {}).get("name"),
-                         "pushed": (r["pushedAt"] or "")[:10] or None,
+                         "updated": changed(r)[:10] or None,
                          "homepage": r.get("homepageUrl") or None, "empty": bool(r.get("isEmpty"))})
     return projects[:config.get("projectCount", 6)]
 
@@ -820,7 +830,7 @@ def shape(user, config, today, year):
         sys.exit(f'config.json: "count" must be "all", "own" or "projects", not "{mode}"')
     skip_repos = set(config.get("excludeRepos", []))
     repos = [r for r in user["repositories"]["nodes"] if r["name"] not in skip_repos]
-    work = [r for r in repos if r["name"].lower() != login.lower()]
+    work = sorted((r for r in repos if r["name"].lower() != login.lower()), key=changed, reverse=True)
     skip = set(config.get("excludeLanguages", []))
     sizes = {}
     for repo in work:  # the profile repository only holds the card generator, so it is left out
