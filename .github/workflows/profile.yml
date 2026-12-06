@@ -1,0 +1,40 @@
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - ".github/workflows/profile.yml"
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch live data and rebuild the cards
+        run: python3 profile/build.py --fetch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets profile/data.json profile/avatar.jpg README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh profile cards"
+          git pull --rebase
+          git push
