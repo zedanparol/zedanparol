@@ -4,6 +4,10 @@
   "projectCount": 6,
   "tagline": null,
   "featured": [],
+  "includeForks": [
+    "veracite"
+  ],
+  "websites": {},
   "excludeRepos": [],
   "excludeLanguages": [
     "Jupyter Notebook"

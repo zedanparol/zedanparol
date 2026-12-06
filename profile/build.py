@@ -14,6 +14,7 @@ import math
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -339,9 +340,38 @@ def build_project(p, index):
     card = "".join(body)
     # transparent padding on the inner edge so two 50%-wide cards line up with the full-width ones
     offset = 0 if index % 2 == 0 else PAD
-    return svg(W + PAD, H + 9, f'<g transform="translate({offset} 0)">{card}</g>', fonts=["400", "800", "mono"],
+    return svg(W + PAD, H, f'<g transform="translate({offset} 0)">{card}</g>', fonts=["400", "800", "mono"],
                label=f'{p["name"]}: {describe(p)}',
                css=ENTRANCE_CSS, defs=gradient(colour))
+
+
+BUTTON_CSS = (".nudge{animation:nudge 1.8s ease-in-out infinite}"
+              "@keyframes nudge{0%,70%,100%{transform:translate(0,0)}82%{transform:translate(1.6px,-1.6px)}}"
+              "@media (prefers-reduced-motion:reduce){.nudge{animation:none}}")
+
+
+def build_button(p, index):
+    """The strip under a card. GitHub cannot link part of an image, so it is an image of its own."""
+    W, H, PAD = 239, 26, 5.5
+    colour, _ = PROJECT_STYLES[index % len(PROJECT_STYLES)]
+    if p.get("website"):
+        label = "Visit website"
+        left = (W - (13 + width(label, "700", 9) + 13)) / 2
+        globe = (f'<g transform="translate({left + 4:.1f} 13)" fill="none" stroke="#fff" stroke-width="1">'
+                 '<circle r="4.6"/><ellipse rx="2.1" ry="4.6"/><path d="M-4.6 0H4.6"/></g>')
+        end = left + 13 + width(label, "700", 9)
+        arrow = (f'<g transform="translate({end + 5:.1f} 9.5)"><path class="nudge" d="M0 7L6.5 .5M1.5 .5H6.5V5.5" '
+                 'fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>')
+        body = f'<rect width="{W}" height="{H}" rx="9" fill="url(#bg)"/>' + globe + text(left + 13, 16.2, label, 9, weight=700) + arrow
+        spoken = f'Visit the {p["name"]} website'
+    else:
+        label = "No code uploaded yet" if p.get("empty") else "No website yet"
+        body = (f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="9" fill="#161b22" stroke="#30363d"/>'
+                + text(W / 2, 16.2, label, 9, weight=700, anchor="middle", opacity=0.6))
+        spoken = f'{p["name"]}: {label}'
+    offset = 0 if index % 2 == 0 else PAD
+    return svg(W + PAD, H + 3, f'<g transform="translate({offset} 0)">{body}</g>', fonts=["700"], label=spoken,
+               css=BUTTON_CSS, defs=gradient(colour))
 
 
 # ----------------------------------------------------------------- 4. languages
@@ -569,11 +599,20 @@ def update_readme(d, stl):
     path = ROOT / "README.md"
     readme = path.read_text(encoding="utf-8")
     base = f'https://raw.githubusercontent.com/{d["login"]}/{d["login"]}/main/assets'
-    cards = "".join(
-        f'<a href="https://github.com/{p.get("owner") or d["login"]}/{p["name"]}">'
-        f'<img src="{base}/project-{i + 1}.svg" width="50%" alt="{escape(p["name"])}"></a>'
-        for i, p in enumerate(d["projects"]))
-    readme = replace_block(readme, "projects", f"<p>{cards}</p>")
+    def link(target, image, alt):
+        quoted = {'"': "&quot;"}
+        return f'<a href="{escape(target, quoted)}"><img src="{base}/{image}" width="50%" alt="{escape(alt, quoted)}"></a>'
+
+    cards, buttons = [], []
+    for i, p in enumerate(d["projects"]):
+        repo = f'https://github.com/{p.get("owner") or d["login"]}/{p["name"]}'
+        site = p.get("website")
+        cards.append(link(repo, f"project-{i + 1}.svg", p["name"]))
+        buttons.append(link(site or repo, f"project-{i + 1}-site.svg",
+                            f'Visit the {p["name"]} website' if site
+                            else f'{p["name"]}: {"no code uploaded yet" if p.get("empty") else "no website yet"}'))
+    rows = [f'<p>{"".join(cards[i:i + 2])}<br>{"".join(buttons[i:i + 2])}</p>' for i in range(0, len(cards), 2)]
+    readme = replace_block(readme, "projects", "\n".join(rows))
     readme = replace_block(readme, "stl", f"\n```stl\n{stl}```\n")
     path.write_text(readme, encoding="utf-8")
 
@@ -589,13 +628,16 @@ query($login:String!, $from:DateTime!, $to:DateTime!) {
                  orderBy:{field:PUSHED_AT, direction:DESC}) {
       nodes { ...card languages(first:20, orderBy:{field:SIZE, direction:DESC}) { edges { size node { name } } } }
     }
+    forkRepositories: repositories(first:50, ownerAffiliations:OWNER, isFork:true, privacy:PUBLIC,
+                                   orderBy:{field:PUSHED_AT, direction:DESC}) { nodes { ...card } }
     pinnedItems(first:6, types:REPOSITORY) { nodes { ... on Repository { ...card } } }
     year: contributionsCollection(from:$from, to:$to) { ...activity }
     rolling: contributionsCollection { ...activity }
   }
 }
 fragment card on Repository {
-  name description stargazerCount forkCount isFork isPrivate pushedAt owner { login } primaryLanguage { name }
+  name description homepageUrl isEmpty stargazerCount forkCount isFork isPrivate pushedAt
+  owner { login } primaryLanguage { name }
 }
 fragment source on Repository { name isFork owner { login } }
 fragment activity on ContributionsCollection {
@@ -670,16 +712,20 @@ def activity(collection, login, mode):
 def pick_projects(user, config):
     """Newest work first, so a repository you add shows up on the next refresh.
 
-    Your own public repositories plus any fork you have pinned. Names in "featured" always lead.
+    Your own public repositories, plus forks that are pinned or named in "includeForks".
+    Names in "featured" always lead.
     """
     login = user["login"].lower()
     skip = set(config.get("excludeRepos", []))
     own = user["repositories"]["nodes"]
     pinned = [r for r in user["pinnedItems"]["nodes"] if r and not r["isPrivate"]]
     pool = [r for r in own if r["name"].lower() != login]
+    wanted = set(config.get("includeForks", []))
+    forks = [r for r in user["forkRepositories"]["nodes"] if r["name"] in wanted]
+    pool += forks
     pool += [r for r in pinned if r["isFork"] or r["owner"]["login"].lower() != login]
     pool.sort(key=lambda r: r["pushedAt"] or "", reverse=True)
-    featured = [r for name in config.get("featured", []) for r in own + pinned if r["name"] == name]
+    featured = [r for name in config.get("featured", []) for r in own + forks + pinned if r["name"] == name]
     projects, seen = [], set()
     for r in featured + pool:
         key = (r["owner"]["login"], r["name"])
@@ -689,8 +735,65 @@ def pick_projects(user, config):
         projects.append({"name": r["name"], "owner": r["owner"]["login"], "description": r["description"],
                          "stars": r["stargazerCount"], "forks": r["forkCount"],
                          "language": (r["primaryLanguage"] or {}).get("name"),
-                         "pushed": (r["pushedAt"] or "")[:10] or None})
+                         "pushed": (r["pushedAt"] or "")[:10] or None,
+                         "homepage": r.get("homepageUrl") or None, "empty": bool(r.get("isEmpty"))})
     return projects[:config.get("projectCount", 6)]
+
+
+def probe(url):
+    """True if the page answers, False if it clearly does not exist, None if we cannot tell."""
+    request = urllib.request.Request(url, headers={"User-Agent": "profile-cards"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            # a protected preview bounces to a sign-in page, which is no use to a visitor
+            return response.status == 200 and "vercel.com/login" not in response.geturl() \
+                and "vercel.com/sso" not in response.geturl()
+    except urllib.error.HTTPError as error:
+        return False if error.code in (401, 403, 404, 410) else None
+    except (OSError, ValueError):
+        return None
+
+
+def deployed_url(owner, name, token):
+    """Address of the latest successful production deployment (Vercel, Netlify and the like)."""
+    def get(url):
+        request = urllib.request.Request(url, headers={"Authorization": f"bearer {token}", "User-Agent": "profile-cards"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return json.load(response)
+
+    try:
+        for deployment in get(f"https://api.github.com/repos/{owner}/{name}/deployments?environment=Production&per_page=5"):
+            for status in get(deployment["statuses_url"]):
+                if status["state"] == "success" and status.get("environment_url"):
+                    return status["environment_url"]
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
+def find_website(project, config, token, previous=None):
+    """The address behind a card's "Visit website" button, or None.
+
+    In order: "websites" in config.json, the repository's own Website field, a GitHub Pages
+    site, then a production deployment. Detected addresses must answer before they are shown.
+    """
+    name, owner = project["name"], project["owner"]
+    chosen = config.get("websites", {})
+    if name in chosen:
+        return chosen[name] or None  # an empty string hides the button
+    home = (project.get("homepage") or "").strip()
+    if home:
+        home = home if "://" in home else f"https://{home}"
+        if home.startswith(("https://", "http://")) and not home.split("://")[1].startswith(("github.com/", "www.github.com/")):
+            return home
+    pages = f"https://{owner.lower()}.github.io/{name}/"
+    answered = probe(pages)
+    if answered:
+        return pages
+    deployed = deployed_url(owner, name, token)
+    if deployed and probe(deployed):
+        return deployed
+    return previous if answered is None else None  # keep the last known address through a hiccup
 
 
 def streaks(days, today):
@@ -769,6 +872,10 @@ def fetch(config):
         sys.exit(f"GitHub API error: {result['errors']}")
     user = result["data"]["user"]
     data = shape(user, config, today, year)
+    old = load("data.json") if (HERE / "data.json").exists() else {}
+    known = {(p.get("owner"), p["name"]): p.get("website") for p in old.get("projects", [])}
+    for project in data["projects"]:
+        project["website"] = find_website(project, config, token, known.get((project["owner"], project["name"])))
     with urllib.request.urlopen(user["avatarUrl"], timeout=60) as response:
         (HERE / "avatar.jpg").write_bytes(response.read())
     (HERE / "data.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
@@ -783,6 +890,7 @@ def render():
              "activity.svg": build_activity(d), "skyline.svg": build_skyline(d), "contributions.stl": stl}
     for i, project in enumerate(d["projects"]):
         files[f"project-{i + 1}.svg"] = build_project(project, i)
+        files[f"project-{i + 1}-site.svg"] = build_button(project, i)
     for stale in ASSETS.glob("project-*.svg"):
         if stale.name not in files:
             stale.unlink()
