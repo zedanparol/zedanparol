@@ -1,14 +1,16 @@
 {
  "year": 2026,
+ "count": "all",
  "login": "zedanparol",
  "name": "Zedan Parol",
  "tagline": null,
  "followers": 2,
- "repoCount": 6,
+ "repoCount": 8,
  "stars": 0,
  "contributions": 68,
  "commits": 47,
  "pullRequests": 14,
+ "newRepos": 7,
  "busiestDay": {
   "name": "Wednesday",
   "count": 18
@@ -23,42 +25,75 @@
  "languages": [
   {
    "name": "TypeScript",
-   "pct": 75
+   "pct": 78
   },
   {
    "name": "JavaScript",
-   "pct": 9
-  },
-  {
-   "name": "Python",
-   "pct": 9
+   "pct": 10
   },
   {
    "name": "CSS",
-   "pct": 7
+   "pct": 8
+  },
+  {
+   "name": "Python",
+   "pct": 5
   }
  ],
  "projects": [
   {
-   "name": "Heart-Disease-Predictions",
-   "description": "Heart disease prediction is the use of data and statistical or machine learning models to estimate a person\u2019s risk of developing or currently having heart disease based on their medical and lifestyle features. ",
+   "name": "veracite",
+   "owner": "zedanparol",
+   "description": "Team 7 \u00b7 SP Jain AI Club Hackathon 2026 \u00b7 Veracite: the AI research assistant that can't make up a reference",
    "stars": 0,
    "forks": 0,
-   "language": "Python"
-  },
-  {
-   "name": "zedans-portfolio",
-   "description": null,
-   "stars": 0,
-   "forks": 0,
-   "language": "JavaScript"
+   "language": "TypeScript",
+   "pushed": "2026-11-26"
   },
   {
    "name": "AI-Capital-Budgeting",
+   "owner": "zedanparol",
    "description": null,
    "stars": 0,
    "forks": 0,
-   "language": null
+   "language": null,
+   "pushed": "2026-11-18"
+  },
+  {
+   "name": "pharmashield-gcc",
+   "owner": "zedanparol",
+   "description": "PharmaShield GCC \u2014 frontend for pharmaceutical supplier risk profiling and dual-source order allocation (Next.js, demonstration data)",
+   "stars": 0,
+   "forks": 0,
+   "language": "TypeScript",
+   "pushed": "2026-11-18"
+  },
+  {
+   "name": "MLOps",
+   "owner": "zedanparol",
+   "description": null,
+   "stars": 0,
+   "forks": 0,
+   "language": "Python",
+   "pushed": "2026-07-27"
+  },
+  {
+   "name": "zedans-portfolio",
+   "owner": "zedanparol",
+   "description": null,
+   "stars": 0,
+   "forks": 0,
+   "language": "JavaScript",
+   "pushed": "2026-03-16"
+  },
+  {
+   "name": "Heart-Disease-Predictions",
+   "owner": "zedanparol",
+   "description": "Heart disease prediction is the use of data and statistical or machine learning models to estimate a person\u2019s risk of developing or currently having heart disease based on their medical and lifestyle features. ",
+   "stars": 0,
+   "forks": 0,
+   "language": "Python",
+   "pushed": "2026-01-06"
   }
  ],
  "days": [
