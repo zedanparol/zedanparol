@@ -6,9 +6,9 @@
  "tagline": null,
  "followers": 2,
  "repoCount": 8,
- "stars": 0,
- "contributions": 71,
- "commits": 50,
+ "stars": 1,
+ "contributions": 75,
+ "commits": 54,
  "pullRequests": 14,
  "newRepos": 7,
  "busiestDay": {
@@ -19,7 +19,7 @@
  "longestStreak": 3,
  "topRepo": {
   "name": "propintel-uae",
-  "stars": 0
+  "stars": 1
  },
  "currentProject": "propintel-uae",
  "languages": [
@@ -45,7 +45,7 @@
    "name": "propintel-uae",
    "owner": "zedanparol",
    "description": "Dubai property intelligence from registered DLD records: valuation, yields, portfolio stress tests, 3D map, evidence-cited AI analyst and PDF reports.",
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "language": "Python",
    "updated": "2026-12-06",
@@ -1937,8 +1937,8 @@
   },
   {
    "date": "2026-12-06",
-   "count": 4,
-   "level": 2
+   "count": 8,
+   "level": 3
   }
  ]
 }

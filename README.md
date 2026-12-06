@@ -795,57 +795,57 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 52.08 6.08 5.85
-vertex 52.92 6.08 5.85
-vertex 52.92 6.92 5.85
+vertex 52.08 6.08 7.53
+vertex 52.92 6.08 7.53
+vertex 52.92 6.92 7.53
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 52.08 6.08 5.85
-vertex 52.92 6.92 5.85
-vertex 52.08 6.92 5.85
+vertex 52.08 6.08 7.53
+vertex 52.92 6.92 7.53
+vertex 52.08 6.92 7.53
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 52.08 6.08 0
 vertex 52.92 6.08 0
-vertex 52.92 6.08 5.85
+vertex 52.92 6.08 7.53
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 52.08 6.08 0
-vertex 52.92 6.08 5.85
-vertex 52.08 6.08 5.85
+vertex 52.92 6.08 7.53
+vertex 52.08 6.08 7.53
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 52.08 6.92 0
-vertex 52.08 6.92 5.85
-vertex 52.92 6.92 5.85
+vertex 52.08 6.92 7.53
+vertex 52.92 6.92 7.53
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 52.08 6.92 0
-vertex 52.92 6.92 5.85
+vertex 52.92 6.92 7.53
 vertex 52.92 6.92 0
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 52.08 6.08 0
-vertex 52.08 6.08 5.85
-vertex 52.08 6.92 5.85
+vertex 52.08 6.08 7.53
+vertex 52.08 6.92 7.53
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 52.08 6.08 0
-vertex 52.08 6.92 5.85
+vertex 52.08 6.92 7.53
 vertex 52.08 6.92 0
 endloop
 endfacet
@@ -853,14 +853,14 @@ facet normal 1 0 0
 outer loop
 vertex 52.92 6.08 0
 vertex 52.92 6.92 0
-vertex 52.92 6.92 5.85
+vertex 52.92 6.92 7.53
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 52.92 6.08 0
-vertex 52.92 6.92 5.85
-vertex 52.92 6.08 5.85
+vertex 52.92 6.92 7.53
+vertex 52.92 6.08 7.53
 endloop
 endfacet
 endsolid contributions
