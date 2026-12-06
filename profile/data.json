@@ -25,19 +25,19 @@
  "languages": [
   {
    "name": "TypeScript",
-   "pct": 78
+   "pct": 77
   },
   {
    "name": "JavaScript",
-   "pct": 10
+   "pct": 9
   },
   {
    "name": "CSS",
-   "pct": 8
+   "pct": 7
   },
   {
    "name": "Python",
-   "pct": 5
+   "pct": 6
   }
  ],
  "projects": [
