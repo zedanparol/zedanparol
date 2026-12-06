@@ -162,7 +162,7 @@ Result on the built-in test list: 8 checked in 3 seconds. 3 verified, 1 needs a 
 
 *Next.js · Tailwind · Scroll-driven animation · Hosted on Vercel*
 
-Your personal website: a cinematic scroll intro followed by About, Projects, Education, Experience, Skills and Contact.
+Zedan's personal website: a cinematic scroll intro followed by About, Projects, Education, Experience, Skills and Contact.
 
 ![Portfolio hero](img/portfolio.jpg)  
 The opening screen: Zedan's name over a full-frame portrait, with the menu along the top.
@@ -170,12 +170,12 @@ The opening screen: Zedan's name over a full-frame portrait, with the menu along
 #### What it does
 
 - Presents you as an AI engineer and student, with a Master's in AI in Business at SP Jain, Dubai.
-- Lists two projects, your education and Zedan's FP&A experience at Kosmic Arcade.
+- Lists two projects, education and Zedan's FP&A experience at Kosmic Arcade.
 - Links to LinkedIn and a "Let's Talk" contact button.
 
 #### How to use it
 
-1. Send the link in applications and on your CV.
+1. Share the link in applications and on a CV.
 2. Scroll down; the intro animates as you go.
 3. Use the top menu to jump to a section.
 
@@ -231,6 +231,6 @@ Totals of AED 1.15M revenue, 574 average order, 6,163 units; revenue by departme
 
 #### Missing
 
-- AI-Capital-Budgeting is gone from your account.
+- AI-Capital-Budgeting is gone from the account.
 - LULU has no website.
-- Your Hugging Face churn Space is paused.
+- The Hugging Face churn Space is paused.
