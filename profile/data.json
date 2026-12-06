@@ -5,23 +5,23 @@
  "name": "Zedan Parol",
  "tagline": null,
  "followers": 2,
- "repoCount": 8,
+ "repoCount": 7,
  "stars": 0,
- "contributions": 68,
+ "contributions": 67,
  "commits": 47,
  "pullRequests": 14,
- "newRepos": 7,
+ "newRepos": 6,
  "busiestDay": {
   "name": "Wednesday",
-  "count": 18
+  "count": 17
  },
  "currentStreak": 0,
  "longestStreak": 3,
  "topRepo": {
-  "name": "AI-Capital-Budgeting",
+  "name": "pharmashield-gcc",
   "stars": 0
  },
- "currentProject": "AI-Capital-Budgeting",
+ "currentProject": "pharmashield-gcc",
  "languages": [
   {
    "name": "TypeScript",
@@ -42,31 +42,16 @@
  ],
  "projects": [
   {
-   "name": "veracite",
-   "owner": "zedanparol",
-   "description": "Team 7 \u00b7 SP Jain AI Club Hackathon 2026 \u00b7 Veracite: the AI research assistant that can't make up a reference",
-   "stars": 0,
-   "forks": 0,
-   "language": "TypeScript",
-   "pushed": "2026-11-26"
-  },
-  {
-   "name": "AI-Capital-Budgeting",
-   "owner": "zedanparol",
-   "description": null,
-   "stars": 0,
-   "forks": 0,
-   "language": null,
-   "pushed": "2026-11-18"
-  },
-  {
    "name": "pharmashield-gcc",
    "owner": "zedanparol",
    "description": "PharmaShield GCC \u2014 frontend for pharmaceutical supplier risk profiling and dual-source order allocation (Next.js, demonstration data)",
    "stars": 0,
    "forks": 0,
    "language": "TypeScript",
-   "pushed": "2026-11-18"
+   "pushed": "2026-12-06",
+   "homepage": null,
+   "empty": false,
+   "website": "https://zedanparol.github.io/pharmashield-gcc/"
   },
   {
    "name": "MLOps",
@@ -75,16 +60,10 @@
    "stars": 0,
    "forks": 0,
    "language": "Python",
-   "pushed": "2026-07-27"
-  },
-  {
-   "name": "zedans-portfolio",
-   "owner": "zedanparol",
-   "description": null,
-   "stars": 0,
-   "forks": 0,
-   "language": "JavaScript",
-   "pushed": "2026-03-16"
+   "pushed": "2026-12-06",
+   "homepage": null,
+   "empty": false,
+   "website": "https://zedanparol.github.io/MLOps/"
   },
   {
    "name": "Heart-Disease-Predictions",
@@ -93,7 +72,34 @@
    "stars": 0,
    "forks": 0,
    "language": "Python",
-   "pushed": "2026-01-06"
+   "pushed": "2026-12-06",
+   "homepage": null,
+   "empty": false,
+   "website": "https://zedanparol.github.io/Heart-Disease-Predictions/"
+  },
+  {
+   "name": "veracite",
+   "owner": "zedanparol",
+   "description": "Team 7 \u00b7 SP Jain AI Club Hackathon 2026 \u00b7 Veracite: the AI research assistant that can't make up a reference",
+   "stars": 1,
+   "forks": 0,
+   "language": "TypeScript",
+   "pushed": "2026-11-26",
+   "homepage": "https://veracite.vercel.app",
+   "empty": false,
+   "website": "https://veracite.vercel.app"
+  },
+  {
+   "name": "zedans-portfolio",
+   "owner": "zedanparol",
+   "description": null,
+   "stars": 0,
+   "forks": 0,
+   "language": "JavaScript",
+   "pushed": "2026-03-16",
+   "homepage": "https://zedans-portfolio.vercel.app",
+   "empty": false,
+   "website": "https://zedans-portfolio.vercel.app"
   }
  ],
  "days": [
@@ -1829,7 +1835,7 @@
   },
   {
    "date": "2026-11-18",
-   "count": 3,
+   "count": 2,
    "level": 1
   },
   {

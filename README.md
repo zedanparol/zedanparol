@@ -5,7 +5,9 @@
 <p><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/meet.svg" width="100%" alt="Meet Zedan Parol"></p>
 
 <!-- projects:start -->
-<p><a href="https://github.com/zedanparol/veracite"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1.svg" width="50%" alt="veracite"></a><a href="https://github.com/zedanparol/AI-Capital-Budgeting"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2.svg" width="50%" alt="AI-Capital-Budgeting"></a><a href="https://github.com/zedanparol/pharmashield-gcc"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3.svg" width="50%" alt="pharmashield-gcc"></a><a href="https://github.com/zedanparol/MLOps"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4.svg" width="50%" alt="MLOps"></a><a href="https://github.com/zedanparol/zedans-portfolio"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5.svg" width="50%" alt="zedans-portfolio"></a><a href="https://github.com/zedanparol/Heart-Disease-Predictions"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-6.svg" width="50%" alt="Heart-Disease-Predictions"></a></p>
+<p><a href="https://github.com/zedanparol/pharmashield-gcc"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1.svg" width="50%" alt="pharmashield-gcc"></a><a href="https://github.com/zedanparol/MLOps"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2.svg" width="50%" alt="MLOps"></a><br><a href="https://zedanparol.github.io/pharmashield-gcc/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-1-site.svg" width="50%" alt="Visit the pharmashield-gcc website"></a><a href="https://zedanparol.github.io/MLOps/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-2-site.svg" width="50%" alt="Visit the MLOps website"></a></p>
+<p><a href="https://github.com/zedanparol/Heart-Disease-Predictions"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3.svg" width="50%" alt="Heart-Disease-Predictions"></a><a href="https://github.com/zedanparol/veracite"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4.svg" width="50%" alt="veracite"></a><br><a href="https://zedanparol.github.io/Heart-Disease-Predictions/"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-3-site.svg" width="50%" alt="Visit the Heart-Disease-Predictions website"></a><a href="https://veracite.vercel.app"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-4-site.svg" width="50%" alt="Visit the veracite website"></a></p>
+<p><a href="https://github.com/zedanparol/zedans-portfolio"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5.svg" width="50%" alt="zedans-portfolio"></a><br><a href="https://zedans-portfolio.vercel.app"><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/project-5-site.svg" width="50%" alt="Visit the zedans-portfolio website"></a></p>
 <!-- projects:end -->
 
 <p><img src="https://raw.githubusercontent.com/zedanparol/zedanparol/main/assets/languages.svg" width="100%" alt="Most used languages"></p>
@@ -457,57 +459,57 @@ endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 49.08 3.08 5.31
-vertex 49.92 3.08 5.31
-vertex 49.92 3.92 5.31
+vertex 49.08 3.08 4.66
+vertex 49.92 3.08 4.66
+vertex 49.92 3.92 4.66
 endloop
 endfacet
 facet normal 0 0 1
 outer loop
-vertex 49.08 3.08 5.31
-vertex 49.92 3.92 5.31
-vertex 49.08 3.92 5.31
+vertex 49.08 3.08 4.66
+vertex 49.92 3.92 4.66
+vertex 49.08 3.92 4.66
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 49.08 3.08 0
 vertex 49.92 3.08 0
-vertex 49.92 3.08 5.31
+vertex 49.92 3.08 4.66
 endloop
 endfacet
 facet normal 0 -1 0
 outer loop
 vertex 49.08 3.08 0
-vertex 49.92 3.08 5.31
-vertex 49.08 3.08 5.31
+vertex 49.92 3.08 4.66
+vertex 49.08 3.08 4.66
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 49.08 3.92 0
-vertex 49.08 3.92 5.31
-vertex 49.92 3.92 5.31
+vertex 49.08 3.92 4.66
+vertex 49.92 3.92 4.66
 endloop
 endfacet
 facet normal 0 1 0
 outer loop
 vertex 49.08 3.92 0
-vertex 49.92 3.92 5.31
+vertex 49.92 3.92 4.66
 vertex 49.92 3.92 0
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 49.08 3.08 0
-vertex 49.08 3.08 5.31
-vertex 49.08 3.92 5.31
+vertex 49.08 3.08 4.66
+vertex 49.08 3.92 4.66
 endloop
 endfacet
 facet normal -1 0 0
 outer loop
 vertex 49.08 3.08 0
-vertex 49.08 3.92 5.31
+vertex 49.08 3.92 4.66
 vertex 49.08 3.92 0
 endloop
 endfacet
@@ -515,14 +517,14 @@ facet normal 1 0 0
 outer loop
 vertex 49.92 3.08 0
 vertex 49.92 3.92 0
-vertex 49.92 3.92 5.31
+vertex 49.92 3.92 4.66
 endloop
 endfacet
 facet normal 1 0 0
 outer loop
 vertex 49.92 3.08 0
-vertex 49.92 3.92 5.31
-vertex 49.92 3.08 5.31
+vertex 49.92 3.92 4.66
+vertex 49.92 3.08 4.66
 endloop
 endfacet
 facet normal 0 0 -1
