@@ -15,7 +15,7 @@
   "name": "Wednesday",
   "count": 17
  },
- "currentStreak": 2,
+ "currentStreak": 0,
  "longestStreak": 3,
  "topRepo": {
   "name": "propintel-uae",
@@ -1947,6 +1947,11 @@
   },
   {
    "date": "2026-12-08",
+   "count": 0,
+   "level": 0
+  },
+  {
+   "date": "2026-12-09",
    "count": 0,
    "level": 0
   }
