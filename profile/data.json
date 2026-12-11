@@ -4,9 +4,9 @@
  "login": "zedanparol",
  "name": "Zedan Parol",
  "tagline": null,
- "followers": 2,
+ "followers": 3,
  "repoCount": 8,
- "stars": 1,
+ "stars": 2,
  "contributions": 76,
  "commits": 54,
  "pullRequests": 15,
@@ -19,7 +19,7 @@
  "longestStreak": 3,
  "topRepo": {
   "name": "propintel-uae",
-  "stars": 1
+  "stars": 2
  },
  "currentProject": "Heart-Disease-Predictions",
  "languages": [
@@ -105,7 +105,7 @@
    "name": "propintel-uae",
    "owner": "zedanparol",
    "description": "Dubai property intelligence from registered DLD records: valuation, yields, portfolio stress tests, 3D map, evidence-cited AI analyst and PDF reports.",
-   "stars": 1,
+   "stars": 2,
    "forks": 0,
    "language": "Python",
    "updated": "2026-12-06",
